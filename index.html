@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Açı Nişancısı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+<div id="top-buttons">
+  <button id="lang-toggle" onclick="toggleLang()">🌐 EN</button>
+  <button id="theme-toggle" onclick="toggleTheme()">🌙 <span id="theme-label">Karanlık</span></button>
+</div>
+
+<div id="footer-credits">
+  <div class="fc-title" data-tr="Oyunu Hazırlayanlar" data-en="Game Developers">Oyunu Hazırlayanlar</div>
+  <span>Elif Zeynep Çakmak</span>
+  <span>Eren Vedat Akkuş</span>
+  <span>Furkan Demirsoy</span>
+  <span>Yağız Furkan Avgören</span>
+</div>
+
+<div id="intro-screen">
+  <div class="intro-logo">🎯</div>
+  <div class="intro-title" data-tr="AÇI NİŞANCISI" data-en="ANGLE SHOOTER">AÇI NİŞANCISI</div>
+  <div class="intro-subtitle" data-tr="Açıları tahmin et · Hedefi vur · Puan kazan" data-en="Estimate angles · Hit the target · Score points">Açıları tahmin et · Hedefi vur · Puan kazan</div>
+  <div class="intro-desc" data-tr="Ekranda <b>altın renkli</b> bir hedef belirir. İletki üzerindeki konumuna bakarak hangi açıda olduğunu tahmin et ve 6 seçenekten doğrusunu seç. Doğru bilirsen hedefi vurursun; yanlış bilirsen en yakın düşman sana doğru yaklaşır. Her 3 isabetle seviye atlarsın!" data-en="A <b>golden</b> target appears on screen. Look at its position on the protractor and guess the angle, then pick the right one from 6 options. Correct answer shoots the target; wrong answer lets the nearest enemy advance. Level up every 3 hits!">
+    Ekranda <b>altın renkli</b> bir hedef belirir. İletki üzerindeki konumuna bakarak
+    hangi açıda olduğunu tahmin et ve 6 seçenekten doğrusunu seç. Doğru bilirsen hedefi vurursun;
+    yanlış bilirsen en yakın düşman sana doğru yaklaşır. Her 3 isabetle seviye atlarsın!
+  </div>
+  <div class="intro-mode-label" data-tr="Mod seçin" data-en="Select Mode">Mod seçin</div>
+  <div class="intro-modes">
+    <button class="mode-btn" onclick="startGame(360)">
+      <span class="mode-icon">🔵</span>
+      <span class="mode-title">360°</span>
+      <span class="mode-sub" data-tr="Tam daire iletki<br>0° – 360°" data-en="Full circle protractor<br>0° – 360°">Tam daire iletki<br>0° – 360°</span>
+    </button>
+    <button class="mode-btn" onclick="startGame(180)">
+      <span class="mode-icon">🟡</span>
+      <span class="mode-title">180°</span>
+      <span class="mode-sub" data-tr="Yarım daire iletki<br>0° – 180°" data-en="Half circle protractor<br>0° – 180°">Yarım daire iletki<br>0° – 180°</span>
+    </button>
+  </div>
+  <div class="intro-credits">
+    <span class="credits-title" data-tr="Oyunu Hazırlayanlar" data-en="Game Developers">Oyunu Hazırlayanlar</span>
+    <span>Elif Zeynep Çakmak</span>
+    <span>Eren Vedat Akkuş</span>
+    <span>Furkan Demirsoy</span>
+    <span>Yağız Furkan Avgören</span>
+  </div>
+</div>
+
+<div id="game-screen">
+  <h1>🎯 <span data-tr="AÇI NİŞANCISI" data-en="ANGLE SHOOTER">AÇI NİŞANCISI</span></h1>
+  <div id="scoreboard">
+    <div class="score-item"><span data-tr="Puan" data-en="Score">Puan</span><span id="score">0</span></div>
+    <div class="score-item"><span data-tr="Seviye" data-en="Level">Seviye</span><span id="level">1</span></div>
+    <div class="score-item"><span data-tr="Kalan Can" data-en="Lives">Kalan Can</span><span id="lives">❤️❤️❤️</span></div>
+    <div class="score-item"><span data-tr="İsabet" data-en="Streak">İsabet</span><span id="streak">0 🔥</span></div>
+  </div>
+  <div id="main-layout">
+    <div id="game-area" class="mode360">
+      <canvas id="canvas" width="600" height="600"></canvas>
+      <div id="level-badge">S<span id="lvl-num">1</span></div>
+    </div>
+    <aside id="side-panel">
+      <h2>🎮 <span data-tr="Kontrol Paneli" data-en="Control Panel">Kontrol Paneli</span></h2>
+      <p class="panel-text" id="panel-desc"
+         data-tr="Altın renkli hedefin açısını bul. 6 seçenekten doğru olanı seç!"
+         data-en="Find the angle of the golden target. Pick the correct one from 6 options!">
+        Altın renkli hedefin açısını bul. 6 seçenekten doğru olanı seç!
+      </p>
+      <div id="controls">
+        <label data-tr="Açı seçin:" data-en="Select angle:">Açı seçin:</label>
+        <div id="choices-grid"></div>
+        <button id="hint-btn">💡 <span data-tr="İPUCU AL" data-en="GET HINT">İPUCU AL</span></button>
+        <button id="new-round-btn">🔄 <span data-tr="YENİ TUR" data-en="NEW ROUND">YENİ TUR</span></button>
+        <button id="back-btn">← <span data-tr="Mod seçimine dön" data-en="Back to mode select">Mod seçimine dön</span></button>
+      </div>
+      <div id="message"></div>
+    </aside>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
